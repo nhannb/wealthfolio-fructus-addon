@@ -25,10 +25,12 @@ The rule language's `schemaVersion` and each rule's `version` are independent of
 3. Move the entries under *Unreleased* in `CHANGELOG.md` to a section for the new version and date. With the preview
    running, run `npm run screenshots` so the documentation images show this version.
 4. Commit: `chore(release): <version>`.
-5. Run `npm run bundle`. Install the zip in a Wealthfolio of the minimum supported version, and check that existing
-   data loads with unchanged figures.
-6. Tag the commit `v<version>` and push the tag.
-7. Create a GitHub release for the tag and attach `packages/wealthfolio/dist/wealthfolio-fructus-addon-<version>.zip`.
+5. Tag the commit `v<version>` and push the tag. The [release workflow](../../.github/workflows/release.yml) runs
+   `npm run check`, builds the zip, and creates a **draft** GitHub release with the zip attached and the version's
+   changelog section as its notes. It fails if the tag, the two version numbers and the changelog don't agree.
+6. Download `wealthfolio-fructus-addon-<version>.zip` from the draft. Install it in a Wealthfolio of the minimum
+   supported version, and check that existing data loads with unchanged figures.
+7. Publish the draft.
 8. Capture what the release stores, for the upgrade tests: check the tag out in a separate worktree, link its
    engine, run the capture script against it, and commit the fixture. Then add the version to the list in
    `stored-fixtures.test.ts`.

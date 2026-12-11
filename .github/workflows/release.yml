@@ -1,0 +1,52 @@
+name: Release
+
+# Pushing a version tag builds the add-on and opens a draft release with the zip attached. Publish it by hand after
+# installing the zip in Wealthfolio (docs/development/release-process.md).
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Check the tag matches the version
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          for file in packages/wealthfolio/package.json packages/wealthfolio/manifest.json; do
+            found=$(node -p "require('./$file').version")
+            if [ "$found" != "$version" ]; then
+              echo "::error::$file has version $found, but the tag is $GITHUB_REF_NAME"
+              exit 1
+            fi
+          done
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - name: Take the release notes from the changelog
+        run: |
+          awk -v version="$VERSION" '/^## / { found = ($2 == version); next } found' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"; then
+            echo "::error::CHANGELOG.md has no section for $VERSION"
+            exit 1
+          fi
+      - run: npm ci
+      - run: npm run check
+      - run: npm run bundle
+      - name: Create the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          prerelease=""
+          case "$VERSION" in *-*) prerelease="--prerelease" ;; esac
+          gh release create "$GITHUB_REF_NAME" \
+            "packages/wealthfolio/dist/wealthfolio-fructus-addon-$VERSION.zip" \
+            --draft --verify-tag $prerelease \
+            --title "$VERSION" \
+            --notes-file "$RUNNER_TEMP/notes.md"
