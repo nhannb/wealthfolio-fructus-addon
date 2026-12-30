@@ -7,6 +7,18 @@ and were not published; their changes are part of 0.4.0.
 
 ## Unreleased
 
+## 0.8.1 (2026-12-30)
+
+### Fixed
+
+- **Closed terms are kept.** Deleting a term, saving money in or out of a term, and updating a term's rules erased
+  every closed term in the Archive. Terms already erased cannot be recovered by this update.
+- **Interest with tax withheld is recorded net.** **Record interest** sent the interest before tax as the activity's
+  amount, but Wealthfolio takes the amount as the cash received, so the account balance was too high by the tax. The
+  amount is now the interest after tax; the tax is still sent apart. The add-on cannot change existing activities: if
+  you recorded interest with tax withheld before, edit that Interest activity in Wealthfolio and subtract the tax from
+  its amount. A term then renewed with that interest may also have a principal too high by the tax: check its Amount.
+
 ### Changed
 
 - The add-on's package is renamed `wealthfolio-fructus-addon`, after Wealthfolio's naming pattern for add-ons, so the
