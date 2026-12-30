@@ -5,38 +5,21 @@ added and taken out during a term, and when your cash is free. No bank connectio
 
 ![The terms page: summary cards and a table of deposits per account](docs/images/terms.png)
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="docs/images/top-ups.png" alt="A term's money in and out under its row, with the interest at maturity before and after">
-      <br><b><a href="docs/user-guide/term-deposits.md#money-in-and-out-of-a-term">Money in and out</a></b>: top-ups and withdrawals under each term, with what they do to its interest.
-    </td>
-    <td width="50%" valign="top">
-      <img src="docs/images/templates.png" alt="A Japanese super time deposit template: half-yearly compounding, 20.315% tax and its early-withdrawal schedule">
-      <br><b><a href="docs/dsl/index.md">Rules per country</a></b>: 20 products in 12 countries, or write your own in JSON.
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <img src="docs/images/planner.png" alt="Need money? planner: the cheapest plan to raise 30,000 by a date">
-      <br><b><a href="docs/user-guide/liquidity-and-planning.md#i-need-money-before-my-deposits-mature">Need money?</a></b>: the cheapest way to raise cash by a date.
-    </td>
-    <td valign="top">
-      <img src="docs/images/withdraw.png" alt="What if I break this term: the cash you get and the interest given up">
-      <br><b><a href="docs/user-guide/withdrawal-and-termination.md#simulate-breaking-a-term">What if I break this term</a></b>: what it costs, by its rules.
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <img src="docs/images/liquidity-ladder.png" alt="When your money becomes available: free now, within weeks and months, and locked">
-      <br><b><a href="docs/user-guide/liquidity-and-planning.md">Liquidity</a></b>: what is free now, soon, or locked.
-    </td>
-    <td valign="top">
-      <img src="docs/images/coming-in.png" alt="Coming in by month: principal and interest returned in the next 12 months">
-      <br><b>Coming in by month</b>: principal and interest due back.
-    </td>
-  </tr>
-</table>
+<details>
+<summary>More screenshots</summary>
+
+| | |
+| :---: | :---: |
+| ![A term's money in and out under its row, with the interest at maturity before and after](docs/images/top-ups.png) | ![A Japanese super time deposit template: half-yearly compounding, 20.315% tax and its early-withdrawal schedule](docs/images/templates.png) |
+| **[Money in and out](docs/user-guide/term-deposits.md#money-in-and-out-of-a-term)**: top-ups and withdrawals under each term, with what they do to its interest. | **[Rules per country](docs/dsl/index.md)**: 20 products in 12 countries, or write your own in JSON. |
+| ![Need money? planner: the cheapest plan to raise 30,000 by a date](docs/images/planner.png) | ![What if I break this term: the cash you get and the interest given up](docs/images/withdraw.png) |
+| **[Need money?](docs/user-guide/liquidity-and-planning.md#i-need-money-before-my-deposits-mature)**: the cheapest way to raise cash by a date. | **[What if I break this term](docs/user-guide/withdrawal-and-termination.md#simulate-breaking-a-term)**: what it costs, by its rules. |
+| ![When your money becomes available: free now, within weeks and months, and locked](docs/images/liquidity-ladder.png) | ![Coming in by month: principal and interest returned in the next 12 months](docs/images/coming-in.png) |
+| **[Liquidity](docs/user-guide/liquidity-and-planning.md)**: what is free now, soon, or locked. | **Coming in by month**: principal and interest due back. |
+
+Select an image to see it at full size.
+
+</details>
 
 Also: renewals, the bank's interest matched to expected payments, deposit-insurance warnings, and calendar and CSV
 export. Figures are projections until the bank's interest is recorded; read the
