@@ -177,14 +177,15 @@ function Deposits({ ctx, data, view, isMobile, onEdit, onSettings, onArchive, pl
   const [simulating, setSimulating] = useState<Term | undefined>();
   const today = todayIn();
   const { accounts, balances, paid, settings } = data;
+  // Every stored term. Saving replaces the stored list, so always save this one: `activeRaw` would erase closed terms.
   const rawAll = data.terms;
   // Split once per change of the stored terms, so everything computed from them is kept between renders.
-  const { raw, archivedRaw } = useMemo(() => ({
-    raw: rawAll.filter((t) => !t.closedAt), archivedRaw: rawAll.filter((t) => Boolean(t.closedAt))
+  const { activeRaw, archivedRaw } = useMemo(() => ({
+    activeRaw: rawAll.filter((t) => !t.closedAt), archivedRaw: rawAll.filter((t) => Boolean(t.closedAt))
   }), [rawAll]);
-  const terms = useMemo(() => resolved(raw, settings), [raw, settings]);
+  const terms = useMemo(() => resolved(activeRaw, settings), [activeRaw, settings]);
   const archived = useMemo(() => resolved(archivedRaw, settings), [archivedRaw, settings]);
-  const rawOf = (t: Term) => raw.find((x) => x.id === t.id)!;
+  const rawOf = (t: Term) => activeRaw.find((x) => x.id === t.id)!;
   const byId = useMemo(() => new Map(accounts.map((a) => [a.id, a])), [accounts]);
   // Closed terms keep the interest the bank paid them: matched together with the active ones, so a closed term's
   // payment is never taken for another term on the same account.
@@ -294,7 +295,7 @@ function Deposits({ ctx, data, view, isMobile, onEdit, onSettings, onArchive, pl
             onSimulate: (t: Term) => setSimulating(rawOf(t)), onSaveMoney: (t: Term, { children, withdrawals }: Money) => {
               const { children: _c, withdrawals: _w, ...rest } = rawOf(t);
               const next = { ...rest, ...(children.length ? { children } : {}), ...(withdrawals.length ? { withdrawals } : {}) };
-              save.mutate(raw.map((x) => (x.id === t.id ? next : x)));
+              save.mutate(rawAll.map((x) => (x.id === t.id ? next : x)));
             }
           };
           return (
@@ -342,7 +343,7 @@ function Deposits({ ctx, data, view, isMobile, onEdit, onSettings, onArchive, pl
       {upgrading && (
         <UpgradeDialog term={upgrading} own={settings.ownTemplates} today={today} currency={byId.get(upgrading.accountId)?.currency ?? 'XXX'} name={templateName(upgrading)}
           onClose={() => setUpgrading(undefined)}
-          onConfirm={() => { save.mutate(raw.map((x) => (x.id === upgrading.id ? upgradeRule(x, settings.ownTemplates) : x))); setUpgrading(undefined); }} />
+          onConfirm={() => { save.mutate(rawAll.map((x) => (x.id === upgrading.id ? upgradeRule(x, settings.ownTemplates) : x))); setUpgrading(undefined); }} />
       )}
 
       <Dialog open={Boolean(deleting)} onOpenChange={(o) => !o && setDeleting(undefined)}>
@@ -356,7 +357,7 @@ function Deposits({ ctx, data, view, isMobile, onEdit, onSettings, onArchive, pl
           </DialogHeader>
           <DialogFooter>
             <Button variant="outline" onClick={() => setDeleting(undefined)}>Cancel</Button>
-            <Button variant="destructive" onClick={() => { save.mutate(raw.filter((x) => x.id !== deleting!.id)); setDeleting(undefined); }}>Delete</Button>
+            <Button variant="destructive" onClick={() => { save.mutate(rawAll.filter((x) => x.id !== deleting!.id)); setDeleting(undefined); }}>Delete</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

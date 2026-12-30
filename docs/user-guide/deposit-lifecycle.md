@@ -108,7 +108,7 @@ sequenceDiagram
 9. **Present the maturity outcome.** The term shows its final payment and the **Renew…** action.
 10. **Record interest received and tax withheld.** The bank's payment is recorded in Wealthfolio as an INTEREST
     activity: by hand, by import or sync, or, when **Offer to record interest** is on, with the term's **Record
-    interest** action, which records the gross amount and the tax withheld. The add-on matches the activity to the
+    interest** action, which records the net amount and the tax withheld. The add-on matches the activity to the
     payment and shows the term as `paid`.
 11. **Close or continue.** The user chooses **Renew or close…**: renew (section 2) or close the term (section 1.1).
 

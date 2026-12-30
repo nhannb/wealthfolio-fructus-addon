@@ -53,7 +53,7 @@ Steps:
 2. Choose **Record interest** *amount* (*date*).
 
 Expected result: Wealthfolio has one new INTEREST activity on the term's account, dated on the payment date, with the
-gross interest as its amount and the tax withheld as its tax; the toast says "Interest recorded"; the term shows as
+net interest (the cash received) as its amount and the tax withheld as its tax; the toast says "Interest recorded"; the term shows as
 paid. Recording the same payment again is refused, and an activity already created for it (for example on another
 device) is found and adopted instead ("Interest was recorded already: found it").
 

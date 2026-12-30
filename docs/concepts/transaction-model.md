@@ -62,7 +62,8 @@ When **Offer to record interest** is on (Settings → General), a due payment th
    its deterministic identifier, and adopts it instead of creating a second one;
 3. otherwise creates one INTEREST activity with:
    - `activityDate`: the payment date;
-   - `amount`: the gross interest; `tax`: the tax withheld, when above 0;
+   - `amount`: the net interest, which is the cash received; `tax`: the tax withheld, when above 0 (Wealthfolio adds
+     it to the amount to show the income before tax);
    - `currency`: the account's currency; `comment`: "Term deposit interest", followed by the term's value of the field that the deposit-insurance
      check groups by (Bank, by default), when set;
    - `id`: a UUID derived from the payment's key (see below);

@@ -40,7 +40,8 @@ export function wealthfolioHost(api: HostApi): FinancialHostAdapter {
         accountId,
         activityType: 'INTEREST',
         activityDate: event.date,
-        amount: event.gross.toString(),
+        // Wealthfolio takes the amount as the cash received, and adds the tax back for the income before tax.
+        amount: event.net.toString(),
         tax: event.tax.isZero() ? undefined : event.tax.toString(),
         currency: event.currency,
         comment: description,

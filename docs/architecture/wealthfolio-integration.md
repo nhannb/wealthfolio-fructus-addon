@@ -63,7 +63,7 @@ mutation, or the secrets API.
 |---|---|
 | Read accounts | Yes: cash accounts, not archived |
 | Read transactions | Yes: INTEREST activities |
-| Create interest transactions | Yes: `activities.create` with `activityType: 'INTEREST'`, the gross amount, the tax as `tax` |
+| Create interest transactions | Yes: `activities.create` with `activityType: 'INTEREST'`, the net amount (Wealthfolio takes `amount` as the cash received), the tax as `tax` |
 | Store data | Yes: add-on storage |
 | Transaction references | Yes: `metadata.fructus` on the activity |
 | Caller-supplied transaction identifiers | Yes: `ActivityCreate.id`. Whether every Wealthfolio version honours it has not been verified; the posting log and the metadata reference guard independently. |

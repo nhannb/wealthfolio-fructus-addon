@@ -71,7 +71,7 @@ test('adapter: cash accounts only (no archived); interest read with the posting 
   assert.equal((await wf.getInterestTransactions(['a']))[0].eventKey, 't1:2027-06-01');
 });
 
-test('adapter: posting creates one INTEREST activity, gross with tax, a deterministic id and the calculation behind it', async () => {
+test('adapter: posting creates one INTEREST activity, with a deterministic id and the calculation behind it', async () => {
   const { api, created } = fakeApi();
   const rec = await post(api);
   assert.equal(created.length, 1);
@@ -85,6 +85,24 @@ test('adapter: posting creates one INTEREST activity, gross with tax, a determin
   assert.deepEqual(a.metadata, { fructus: { key: 't1:2027-06-01', depositId: 't1', periodFrom: '2026-06-01', periodTo: '2027-06-01', rule: { id: 'vn-maturity', version: 1 } } });
   assert.equal(rec.hostTransactionId, a.id);
   assert.equal(rec.net, '5500000');
+});
+
+test('adapter: with tax withheld, the amount is the cash received (net) and the tax is sent apart', async () => {
+  const { api, created } = fakeApi();
+  const taxed = interestEvents(toDeposit(term, 'VND'), { ...templateOf('vn-maturity').rules, taxPct: 5 })[0];
+  const rec = await postInterest(wealthfolioHost(api), { accountId: 'a', event: taxed, description: 'Interest', today: '2027-06-02', now: '2027-06-02T08:00:00Z' }, []);
+  // 100,000,000 at 5.5% for a year: 5,500,000 before tax, 275,000 withheld, 5,225,000 paid.
+  assert.equal(created[0].amount, '5225000');
+  assert.equal(created[0].tax, '275000');
+  assert.equal(rec.net, '5225000');
+});
+
+test('invariant: the page saves the whole list of terms, never only the active ones, so closed terms are kept', () => {
+  const src = readFileSync(join(SRC, 'pages/DepositsPage.tsx'), 'utf8');
+  const saved = [...src.matchAll(/\bsave\.mutate\(\s*(?:\[\.\.\.)?([\w.]+?)(?:\.(?:map|filter)\b|,|\))/g)].map((m) => m[1]);
+  assert.equal(saved.length, src.split('save.mutate(').length - 1, 'every save is recognised');
+  assert.ok(saved.length > 0);
+  for (const list of saved) assert.match(list, /^(rawAll|data\.terms)$/, `saves ${list}`);
 });
 
 test('invariant: the same payment is never posted twice: refused by the log, adopted from Wealthfolio without a log', async () => {

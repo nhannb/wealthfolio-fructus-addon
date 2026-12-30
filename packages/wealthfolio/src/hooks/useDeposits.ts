@@ -88,7 +88,7 @@ function sized(json: string): string {
 }
 
 /**
- * Posts one due interest payment as an INTEREST activity: the amount before tax, the tax withheld as its tax, created
+ * Posts one due interest payment as an INTEREST activity: the cash received (after tax) as its amount, the tax withheld as its tax, created
  * with an id made from the term and the payment date, and logged, so the same payment is never posted twice. Only
  * when you press Record (opt-in in settings); never for interest that isn't due.
  */
